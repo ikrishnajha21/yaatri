@@ -1,0 +1,27 @@
+/* Atharva University — Single Color & Typography Token File */
+@theme {
+  /* Core palette (the only place raw hex values are defined) */
+  --color-ivory: #FBF7EE;
+  --color-ink: #24211E;
+  --color-forest: #174A34;
+  --color-deep-forest: #0F2F22;
+  --color-burgundy: #8C1B22;
+  --color-gold: #C49A45;
+  --color-night: #0C1420;
+
+  /* Typography */
+  --font-display: "Libre Caslon Display", Georgia, "Times New Roman", serif;
+  --font-serif: "Libre Caslon Text", Georgia, "Times New Roman", serif;
+  --font-sans: "Libre Franklin", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+:root {
+  color-scheme: light;
+  --token-ivory: var(--color-ivory);
+  --token-ink: var(--color-ink);
+  --token-forest: var(--color-forest);
+  --token-deep-forest: var(--color-deep-forest);
+  --token-burgundy: var(--color-burgundy);
+  --token-gold: var(--color-gold);
+  --token-night: var(--color-night);
+}

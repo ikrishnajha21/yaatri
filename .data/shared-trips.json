@@ -1,0 +1,17 @@
+{
+  "ozbYjNpB": {
+    "trip": {
+      "title": "Smoke Test",
+      "days": []
+    },
+    "createdAt": "2026-12-24T07:26:43.846Z",
+    "updatedAt": "2026-12-24T07:26:43.846Z"
+  },
+  "9T9qsx3j": {
+    "trip": {
+      "title": "Smoke Test Trip"
+    },
+    "createdAt": "2026-12-24T07:40:26.925Z",
+    "updatedAt": "2026-12-24T07:40:26.925Z"
+  }
+}

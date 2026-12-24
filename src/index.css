@@ -1,0 +1,223 @@
+@import "tailwindcss";
+@import "./styles/tokens.css";
+
+:root {
+  color-scheme: light;
+  font-family: var(--font-serif);
+  background-color: var(--color-ivory);
+  color: var(--color-ink);
+}
+
+html {
+  scroll-behavior: auto;
+  overflow-x: clip;
+  background-color: var(--color-ivory);
+}
+
+body {
+  overflow-x: clip;
+  background-color: var(--color-ivory);
+  color: var(--color-ink);
+  font-family: var(--font-serif);
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+/* Smooth accessible focus rings */
+:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 2px;
+}
+
+/* Reading surface */
+.reading-surface {
+  background-color: var(--color-ivory);
+  color: var(--color-ink);
+}
+
+/* Solid matte editorial card surface */
+.matte-card {
+  background-color: var(--color-ivory);
+  border: 1px solid color-mix(in srgb, var(--color-ink) 14%, transparent);
+}
+
+/* Clean offset for anchor scrolling below the fixed header */
+main > section[id] {
+  scroll-margin-top: 4.5rem;
+}
+
+.winter-parallax-layer {
+  will-change: transform;
+}
+
+/* Subtle warm border hover on timetable session blocks */
+.session-block {
+  transition:
+    border-color 130ms ease,
+    background-color 130ms ease,
+    transform 130ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.session-block:hover {
+  border-color: var(--color-gold);
+  transform: translateY(-1px);
+}
+
+/* Advent double-door perspective helpers */
+.advent-perspective {
+  perspective: 1100px;
+}
+.advent-door-left {
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.advent-door-right {
+  transform-origin: right center;
+  transform-style: preserve-3d;
+  transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.advent-open .advent-door-left {
+  transform: rotateY(-108deg);
+}
+.advent-open .advent-door-right {
+  transform: rotateY(108deg);
+}
+
+/* Editorial nav underline hover */
+.nav-link-underline {
+  position: relative;
+}
+.nav-link-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 100%;
+  height: 1px;
+  background-color: var(--color-gold);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.15s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.nav-link-underline:hover::after,
+.nav-link-underline:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* Single lamp warm filament flicker in loader */
+@keyframes lampBreathe {
+  0%, 100% {
+    opacity: 0.92;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.loader-lamp-breathe {
+  animation: lampBreathe 2.6s ease-in-out infinite;
+}
+
+@keyframes loaderLanternFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes loaderStarTwinkle {
+  0%, 100% {
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 0.95;
+  }
+}
+
+@keyframes festiveFloatDown {
+  0% {
+    transform: translate3d(0, -6vh, 0) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.85;
+  }
+  90% {
+    opacity: 0.8;
+  }
+  100% {
+    transform: translate3d(0, 110vh, 0) rotate(140deg);
+    opacity: 0;
+  }
+}
+
+@keyframes festiveGentleSway {
+  0%, 100% {
+    transform: translateX(-12px);
+  }
+  50% {
+    transform: translateX(12px);
+  }
+}
+
+@keyframes festiveOrnamentSway {
+  0%, 100% {
+    transform: rotate(-3.2deg);
+  }
+  50% {
+    transform: rotate(3.2deg);
+  }
+}
+
+@keyframes festiveBulbPulse {
+  0%, 100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* Clean scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-ivory);
+}
+::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--color-ink) 28%, transparent);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-forest);
+}
+
+/* Balanced headlines */
+h1, h2, h3 {
+  text-wrap: balance;
+}
+
+/* Typography helpers */
+.ui-sans {
+  font-family: var(--font-sans);
+}
+.editorial-display {
+  font-family: var(--font-display);
+}
+.editorial-body {
+  font-family: var(--font-serif);
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
